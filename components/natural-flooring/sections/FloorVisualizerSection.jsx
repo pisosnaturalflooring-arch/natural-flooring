@@ -6,7 +6,7 @@ import styles from "../NaturalFlooringPage.module.css";
 import { MIN_IMAGE_SIDE, isBigEnough } from "../../../lib/visualizerInput.mjs";
 import { ERROR_CODES, describeError } from "../../../lib/visualizerErrors.mjs";
 import { normalizePhone, sanitizePhoneInput } from "../../../lib/leadValidation.mjs";
-import { materialLibrary } from "../recommender/recommendationEngine.mjs";
+import { findVisualizerMaterial, paletteFor } from "../visualizerMaterials.mjs";
 import { VISUALIZER_STEPS, currentStep, isStepReachable } from "../visualizerSteps.mjs";
 import WoodWipe, { useWoodWipe } from "./WoodWipe";
 import { ExternalLink, cx } from "./shared";
@@ -59,7 +59,7 @@ export default function FloorVisualizerSection({ presetMaterial }) {
 
   const estado = { hasPhoto: Boolean(file), status, requested };
   const paso = currentStep(estado);
-  const elegido = materialLibrary.find((m) => m.id === material);
+  const elegido = findVisualizerMaterial(material);
   const indicePaso = VISUALIZER_STEPS.findIndex((s) => s.id === paso);
 
   useEffect(
@@ -73,7 +73,8 @@ export default function FloorVisualizerSection({ presetMaterial }) {
   // curso no se toca: cambiaría el nombre del material a mitad de la espera.
   useEffect(() => {
     if (!presetMaterial || status === "loading") return;
-    setMaterial(presetMaterial.id);
+    // "spc" no es un color: no se elige por el visitante, sus colores quedan primeros en la paleta.
+    setMaterial(findVisualizerMaterial(presetMaterial.id)?.id ?? "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [presetMaterial]);
 
@@ -381,7 +382,7 @@ export default function FloorVisualizerSection({ presetMaterial }) {
             <div className={styles.paletteCol}>
               <p className={styles.paletteTitle}>Elegí un material</p>
               <ul className={styles.palette}>
-                {materialLibrary.map((m) => (
+                {paletteFor(presetMaterial?.id).map((m) => (
                   <li key={m.id}>
                     <button
                       type="button"

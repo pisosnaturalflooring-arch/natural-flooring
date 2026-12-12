@@ -12,6 +12,7 @@ import {
   getStepOption,
   recommenderSteps,
 } from "../recommender/recommendationEngine.mjs";
+import { canVisualize } from "../visualizerMaterials.mjs";
 import { cx, ExternalLink } from "./shared";
 
 function getExposureLabel(material) {
@@ -71,6 +72,8 @@ export default function WoodRecommenderSection({ onTryMaterial }) {
   const currentStep = recommenderSteps[Math.min(stepIndex, recommenderSteps.length - 1)];
   
   const recommendation = useMemo(() => getRecommendation(answers), [answers]);
+  // El visualizador cambia pisos: lo que es solo para escaleras no se puede probar ahí.
+  const sePuedeProbar = Boolean(onTryMaterial) && canVisualize(recommendation.primary.id);
   const summary = useMemo(() => buildSummary(recommendation.answers), [recommendation.answers]);
 
   // Ficha del material recomendado — complementa "tus respuestas" con datos del material en si
@@ -331,14 +334,14 @@ export default function WoodRecommenderSection({ onTryMaterial }) {
                       </div>
 
                       <div className={styles.resultActions3D}>
-                        {onTryMaterial && (
+                        {sePuedeProbar && (
                           <button type="button" className={styles.resultPrimaryCta3D} onClick={tryInVisualizer}>
                             Probarlo en mi ambiente
                           </button>
                         )}
                         <ExternalLink
                           href={links.whatsappGeneral}
-                          className={onTryMaterial ? styles.resultSecondaryCta3D : styles.resultPrimaryCta3D}
+                          className={sePuedeProbar ? styles.resultSecondaryCta3D : styles.resultPrimaryCta3D}
                           ariaLabel="Pedir asesoramiento por WhatsApp"
                         >
                           Quiero asesoramiento

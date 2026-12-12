@@ -1,4 +1,4 @@
-import { materialLibrary } from "../../../components/natural-flooring/recommender/recommendationEngine.mjs";
+import { findVisualizerMaterial } from "../../../components/natural-flooring/visualizerMaterials.mjs";
 import { citriqsDesdeEntorno } from "../../../lib/citriqs.mjs";
 import { createFloorCheck } from "../../../lib/floorCheck.mjs";
 import { createLeadNotifier } from "../../../lib/leadNotifier.mjs";
@@ -130,13 +130,15 @@ export async function POST(request) {
 
 /** El mail lleva la foto original y, si se pudo generar, el resultado. */
 async function avisarLead({ consultaId, phone, material, original, originalType, resultBase64 }) {
+  const elegido = findVisualizerMaterial(material);
   // A Citriqs en paralelo con el mail (que sigue como respaldo mientras dure el piloto):
   // ninguno espera al otro, y el visualizador tiene 60 s en total.
   const aCitriqs = citriqsDesdeEntorno().enviarConsulta({
     id: consultaId,
     telefono: phone,
     origen: "visualizador",
-    material,
+    material: elegido?.codigoCitriqs,
+    mensaje: elegido ? `Probó ${elegido.label} en el visualizador.` : undefined,
     fotoOriginal: { bytes: original, type: originalType },
     fotoResultado: resultBase64 ? { base64: resultBase64, type: "image/png" } : null,
   });
@@ -158,7 +160,7 @@ async function avisarLead({ consultaId, phone, material, original, originalType,
     phone,
     source: "visualizador",
     createdAt: new Date().toISOString(),
-    material: materialLibrary.find((m) => m.id === material)?.label,
+    material: elegido?.label,
     generated: Boolean(resultBase64),
     attachments,
   });
