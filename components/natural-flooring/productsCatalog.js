@@ -45,22 +45,63 @@ const mdfColor = (name, color, thickness, box, photo) => ({
 });
 
 /**
- * Productos de mantenimiento que vende el local (planilla) y para qué sirve
- * cada uno. Fuentes: ficha técnica de Kekol K-412 (pisos plastificados,
- * hidrolaqueados y melamínicos), Vermeister para Detergente Neutro e Idronet,
- * guías de mantenimiento de SPC (detergente neutro, sin ceras ni solventes)
- * y las descripciones de la propia planilla para WPC Life y Zero Deck.
+ * Productos de mantenimiento que vende el local (planilla). `facts`, `about` y
+ * `usage` arman su ficha en /productos/insumos/limpieza. Fuentes:
+ *  - Detergente Neutro: publicación del local en Mercado Libre.
+ *  - K-412: ficha técnica de Kekol. Idronet y WPC Life: fichas de Vermeister.
+ *  - WPC Cleaner: su etiqueta y la ficha de WPC Life, que lo pide como paso previo.
+ * Solo van productos y presentaciones que están en la planilla del local.
+ * TODO(cliente): pedir la ficha técnica de WPC Cleaner y de Deck Oil Strong.
  */
 const careProducts = {
-  k412: { name: "Limpiador Kekol K-412", detail: "Limpieza a fondo de pisos plastificados, hidrolaqueados y flotantes", photo: "/images/productos/ml/kekol-k412.jpg", photoFit: "contain" },
-  neutro: { name: "Detergente Neutro Vermeister", detail: "Limpieza diaria, sin enjuague y sin dañar la terminación", photo: "/images/products/vermeister-detergente.webp", photoFit: "contain" },
-  idronet: { name: "Idronet Vermeister", detail: "Cera detergente autobrillo: limpia y revive la terminación", photo: "/images/productos/ml/vermeister-idronet.jpg", photoFit: "contain" },
+  k412: {
+    name: "Limpiador Kekol K-412",
+    detail: "Limpieza a fondo de pisos plastificados, hidrolaqueados y flotantes",
+    photo: "/images/productos/ml/kekol-k412.jpg",
+    photoFit: "contain",
+    about: "Limpiador concentrado para la limpieza a fondo de pisos de madera y flotantes. No daña el acabado ni deja residuos.",
+    facts: [["Para", "Pisos plastificados, hidrolaqueados, melamínicos y encerados"], ["Dilución", "100 cm³ en 8 litros de agua"], ["Secado", "15 a 30 minutos"], ["Presentación", "1 L"], ["Aroma", "Cherry"]],
+    usage: ["Barré o aspirá muy bien el piso.", "Diluí 100 cm³ en 8 litros de agua. Si está muy sucio, usá el doble.", "Pasá una mopa humedecida y bien escurrida.", "Dejá secar y, si hace falta, lustrá con un trapo seco."],
+  },
+  neutro: {
+    name: "Detergente Neutro Vermeister",
+    detail: "Limpieza diaria, sin enjuague y sin dañar la terminación",
+    photo: "/images/products/vermeister-detergente.webp",
+    photoFit: "contain",
+    about: "Detergente concentrado de poca espuma para la limpieza habitual. No necesita enjuague.",
+    facts: [["Para", "Madera barnizada, terracota, mármol y cerámica"], ["Dilución", "2 a 3% en agua"], ["Frecuencia", "1 o 2 veces por semana"], ["Presentación", "1 L"]],
+    usage: ["Diluí una tapa del envase cada 2 litros de agua.", "Pasalo con un paño de algodón o una mopa.", "No hace falta enjuagar."],
+  },
+  idronet: {
+    name: "Idronet Vermeister",
+    detail: "Cera detergente autobrillo: limpia y revive la terminación",
+    photo: "/images/productos/ml/vermeister-idronet.jpg",
+    photoFit: "contain",
+    about: "Limpiador autobrillo a base de agua: saca la suciedad y revive la terminación original del piso.",
+    facts: [["Para", "Pisos de madera barnizados, también con hidrolaca"], ["Dilución", "5% en agua"], ["Frecuencia", "1 vez por mes, según el tránsito"], ["Presentación", "1 L"]],
+    usage: ["Agitá el envase y diluí una tapa por litro de agua.", "Humedecé un paño y pasalo parejo, siguiendo la veta. No lo vuelques directo sobre el piso.", "Usá poca cantidad. Si quedan marcas, lustrá con un paño seco."],
+  },
   hidrolaca: { name: "Hidrolaca Kekol K-4035", detail: "Para renovar el brillo cuando el piso se gasta", photo: "/images/products/kekol-k4035.jpg", photoFit: "contain" },
   varathane: { name: "Varathane", detail: "Poliuretano al agua para renovar pisos y escaleras", photo: "/images/products/varathane-official.png", photoFit: "contain" },
-  wpcCleaner: { name: "WPC Cleaner Vermeister", detail: "Limpieza profunda de WPC: saca verdín, hongos y manchas", photo: "/images/products/vermeister-wpc-cleaner.webp", photoFit: "contain" },
-  wpcLife: { name: "WPC Life Vermeister", detail: "Mantenimiento de WPC y de madera aceitada al exterior", photo: "/images/productos/ml/vermeister-wpc-life.jpg", photoFit: "contain" },
+  wpcCleaner: {
+    name: "WPC Cleaner Vermeister",
+    detail: "Limpieza profunda de WPC: saca verdín, hongos y manchas",
+    photo: "/images/products/vermeister-wpc-cleaner.webp",
+    photoFit: "contain",
+    about: "Limpiador de acción profunda para decks y revestimientos de WPC. Es también el paso previo antes de aplicar WPC Life.",
+    facts: [["Para", "WPC y otros composites"], ["Saca", "Verdín, hongos y manchas"]],
+  },
+  wpcLife: {
+    name: "WPC Life Vermeister",
+    detail: "Mantenimiento de WPC y de madera aceitada al exterior",
+    photo: "/images/productos/ml/vermeister-wpc-life.jpg",
+    photoFit: "contain",
+    about: "Tratamiento transparente a base de agua que nutre el WPC, repele el agua y lo protege del sol con filtros UV.",
+    facts: [["Para", "WPC y otros composites"], ["Dilución", "Puro o con 10 a 20% de agua"], ["Rinde", "50 a 70 g/m² por mano"], ["Entre manos", "3 a 5 horas"], ["Presentación", "1 L"]],
+    usage: ["Limpiá bien la superficie con WPC Cleaner.", "Agitá el envase y aplicá una mano pareja con pincel o rodillo.", "Aplicalo con temperaturas de entre 10 y 30 °C."],
+  },
   deckOil: { name: "Deck Oil Strong", detail: "Aceite protector para decks de madera" },
-  zeroDeck: { name: "Zero Deck", detail: "Impregnante para madera al exterior" },
+  zeroDeck: { name: "Zero Deck", detail: "Impregnante para madera al exterior", photo: "/images/productos/vermeister-zero-deck.jpg", photoFit: "contain" },
 };
 
 /** Cómo cuidar cada tipo: consejos (título corto y qué hacer) y los productos que corresponden. */
@@ -103,7 +144,7 @@ const care = {
       ["Una o dos veces por año", "Lavalo con agua y cepillo."],
       ["Cuando se ve gris o seca", "Renová el aceite o el impregnante, más seguido si le da mucho sol."],
     ],
-    products: ["wpcLife", "deckOil", "zeroDeck"],
+    products: ["zeroDeck", "wpcLife", "deckOil"],
   },
   wpc: {
     tips: [
@@ -446,13 +487,21 @@ export const productCategories = [
         line: [
           { name: "Sellador Kekol K-403", detail: "Al agua", ...packshot("/images/products/kekol-k403.jpg"), facts: [["Base", "Acuosa"], ["Presentación", "1 y 4 L"]] },
           { name: "Sellador Kekol K-404", detail: "Al solvente", ...packshot("/images/productos/ml/kekol-k404.jpg"), facts: [["Base", "Solvente"], ["Presentación", "1 y 4 L"]] },
-          { name: "Hidrolaca Kekol K-4035", detail: "Brillante o satinada", ...packshot("/images/products/kekol-k4035.jpg"), facts: [["Base", "Agua"], ["Terminación", "Brillante o satinada"], ["Presentación", "1 y 4 L"]] },
+          { name: "Hidrolaca Kekol K-4035", detail: "Brillante o satinada", ...packshot("/images/products/kekol-k4035.jpg"), about: "Laca acrílica-poliuretánica al agua para pisos y muebles. Transparente, sin los vapores de los plastificados tradicionales y resistente al roce y a las manchas.", facts: [["Base", "Agua"], ["Terminación", "Brillante o satinada"], ["Rinde", "15 m² por litro y por mano"], ["Se aplica con", "Pincel, rodillo o soplete"], ["Presentación", "1 y 4 L"]] },
           { name: "Laca Kekol K-4045", detail: "Brillante o satinada", ...packshot("/images/products/kekol-k4045-official.jpg"), facts: [["Base", "Solvente, alto tránsito"], ["Terminación", "Brillante o satinada"], ["Presentación", "1 y 4 L"]] },
           { name: "Varathane", detail: "Brillante o satinado", ...packshot("/images/products/varathane-official.png"), facts: [["Base", "Agua"], ["Presentación", "3,75 y 18 L"], ["Rinde", "50 m² cada 3,75 L"]] },
           { name: "Diluyente para lacas", detail: "1 y 4 L", facts: [["Uso", "Rendir más la laca poliuretánica"]] },
           { name: "Sellador para juntas", detail: "K-457 y Zero filler", facts: [["Uso", "Se mezcla con aserrín para tapar juntas"]] },
           { name: "Deck Oil Strong", detail: "Aceite para deck", facts: [["Uso", "Proteger decks de madera"]] },
-          { name: "Zero Deck", detail: "Impregnante para exterior", facts: [["Uso", "Madera al exterior"]] },
+          {
+            // Fuente: ficha técnica de Vermeister.
+            name: "Zero Deck",
+            detail: "Impregnante para exterior",
+            ...packshot("/images/productos/vermeister-zero-deck.jpg"),
+            about: "Aceite al agua para madera al exterior: realza el tono, repele el agua y protege del sol para que no se ponga gris.",
+            facts: [["Para", "Decks y madera, afuera o adentro"], ["Rinde", "50 a 90 g/m² por mano"], ["Entre manos", "Después de 6 horas y antes de 24"], ["Se puede pisar", "A las 24 horas"], ["Mantenimiento", "Una mano cada 3 a 6 meses, según la exposición"], ["Presentación", "5 L"]],
+            usage: ["Lijá la madera con grano 120/150.", "Mezclá bien y aplicá con rodillo, pincel o almohadilla hasta que la madera no absorba más.", "A los 3 a 5 minutos, retirá el excedente con un paño suave.", "Si absorbió todo rápido, dale una segunda mano más liviana, sin lijar."],
+          },
         ],
         consult: "lacas e hidrolacas",
       },
@@ -466,7 +515,7 @@ export const productCategories = [
         lineLabel: "Los productos",
         line: Object.entries(careProducts)
           .filter(([key]) => ["k412", "neutro", "idronet", "wpcCleaner", "wpcLife"].includes(key))
-          .map(([, product]) => ({ ...product, facts: [["Para qué", product.detail]] })),
+          .map(([, product]) => product),
         consult: "productos de limpieza para pisos",
       },
     ],
@@ -489,6 +538,13 @@ export function slugify(text) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+/** Página de un insumo por su nombre: los de "Para que dure" linkean a su ficha. */
+function supplyHref(name) {
+  const category = productCategories.find((c) => c.id === "insumos");
+  const item = category.items.find((i) => i.line?.some((entry) => entry.name === name));
+  return item ? `/productos/${category.id}/${typeSlug(category, item)}/${slugify(name)}` : null;
 }
 
 /**
@@ -514,6 +570,7 @@ export function productTypes(categoryId) {
               detail: entry.detail,
               facts: entry.facts ?? (entry.detail ? [["Medidas", entry.detail]] : []),
               about: entry.about ?? null,
+              usage: entry.usage ?? null,
               photo: entry.photo ? { src: entry.photo, alt: `${item.unit} ${entry.name}`, fit: entry.photoFit } : null,
               href: whatsappAbout(`${item.unit.toLowerCase()} ${entry.name.toLowerCase()}`),
               detailHref: `${detailHref}/${productSlug}`,
@@ -545,6 +602,7 @@ export function productTypes(categoryId) {
                 name: product.name,
                 unit: "Mantenimiento",
                 detail: product.detail,
+                detailHref: supplyHref(product.name),
                 photo: product.photo ? { src: product.photo, alt: product.name, fit: product.photoFit } : null,
                 href: whatsappAbout(product.name),
               };

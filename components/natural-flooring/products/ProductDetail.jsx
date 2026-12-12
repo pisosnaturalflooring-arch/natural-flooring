@@ -54,6 +54,17 @@ export default function ProductDetail({ categoryId, typeSlug, productSlug }) {
           <h2 className={styles.factsTitle}>Ficha</h2>
           <Facts facts={product.facts} />
 
+          {product.usage?.length ? (
+            <>
+              <h2 className={styles.factsTitle}>Cómo se usa</h2>
+              <ul className={styles.specs}>
+                {product.usage.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+
           {type.sharedSpecs?.length ? (
             <>
               <h2 className={styles.factsTitle}>En toda la línea</h2>

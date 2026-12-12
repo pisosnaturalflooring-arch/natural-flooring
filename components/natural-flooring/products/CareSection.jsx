@@ -22,13 +22,19 @@ export default function CareSection({ care }) {
         {care.products.map((product) => (
           <li key={product.id} className={styles.product}>
             {product.photo ? (
-              <span className={styles.photo}>
+              // El link que se lee es el del nombre; el de la foto es el mismo destino.
+              <a href={product.detailHref} className={styles.photo} tabIndex={-1} aria-hidden="true">
                 <Image src={product.photo.src} alt="" fill sizes="96px" className={styles.image} />
-              </span>
+              </a>
             ) : null}
             <div className={styles.text}>
-              <h3 className={styles.name}>{product.name}</h3>
+              <h3 className={styles.name}>
+                <a href={product.detailHref}>{product.name}</a>
+              </h3>
               <p className={styles.detail}>{product.detail}</p>
+              <a href={product.detailHref} className={styles.more} aria-label={`Ver ficha de ${product.name}`}>
+                Ver ficha <span aria-hidden="true">→</span>
+              </a>
             </div>
             <div className={styles.action}>
               <ConsultButton href={product.href} size="small">
