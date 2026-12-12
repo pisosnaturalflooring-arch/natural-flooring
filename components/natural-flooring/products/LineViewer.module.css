@@ -153,7 +153,14 @@
   color: var(--warm-black);
 }
 
-/* Tira de miniaturas */
+/* Selector: miniaturas y, abajo, las opciones sin foto */
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
 .swatches {
   display: flex;
   flex-wrap: wrap;
@@ -176,8 +183,7 @@
 }
 
 .swatchPhoto,
-.swatchPhotoPackshot,
-.swatchText {
+.swatchPhotoPackshot {
   position: relative;
   display: block;
   width: 88px;
@@ -197,24 +203,13 @@
   background: #fff;
 }
 
-.swatchText {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(26, 28, 20, 0.16);
-  background: var(--cream-dark);
-  color: rgba(31, 58, 35, 0.45);
-}
-
 .swatch:hover .swatchPhoto,
-.swatch:hover .swatchPhotoPackshot,
-.swatch:hover .swatchText {
+.swatch:hover .swatchPhotoPackshot {
   outline-color: rgba(31, 58, 35, 0.35);
 }
 
 .swatchActive .swatchPhoto,
-.swatchActive .swatchPhotoPackshot,
-.swatchActive .swatchText {
+.swatchActive .swatchPhotoPackshot {
   outline-color: var(--brand-green);
 }
 
@@ -230,6 +225,49 @@
   color: var(--olive-dark);
 }
 
+/* Opciones sin foto, en una línea de texto */
+.names,
+.namesMain {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--muted);
+  text-align: left;
+  hyphens: manual;
+}
+
+.namesMain {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Dentro de .selector para ganarle al color de links en párrafos del sitio. */
+.selector .name,
+.selector .nameActive {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--olive-dark);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 58, 35, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.selector .name:hover {
+  text-decoration-color: var(--brand-green);
+}
+
+.selector .nameActive {
+  text-decoration-color: var(--brand-green);
+  text-decoration-thickness: 3px;
+}
+
 @media (max-width: 899px) {
   .panel {
     grid-template-columns: 1fr;
@@ -238,7 +276,9 @@
   .swatches {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 0.5rem;
+    /* Aire para que el borde de la elegida no se corte. */
+    margin: -4px;
+    padding: 4px 4px 0.5rem;
     scrollbar-width: thin;
   }
 
@@ -249,8 +289,7 @@
   }
 
   .swatchPhoto,
-  .swatchPhotoPackshot,
-  .swatchText {
+  .swatchPhotoPackshot {
     width: 76px;
     height: 76px;
   }

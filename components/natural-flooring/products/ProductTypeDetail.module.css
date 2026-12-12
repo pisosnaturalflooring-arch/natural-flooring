@@ -170,45 +170,6 @@
   hyphens: manual;
 }
 
-/* Para que dure: consejos + productos de mantenimiento */
-.care {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
-}
-
-.tips {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: tip;
-}
-
-.tips li {
-  counter-increment: tip;
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid rgba(26, 28, 20, 0.12);
-  font-family: var(--body);
-  font-size: 1.02rem;
-  line-height: 1.5;
-  text-align: left;
-  hyphens: manual;
-}
-
-.tips li::before {
-  content: counter(tip, decimal-leading-zero);
-  font-weight: 700;
-  color: var(--brand-olive);
-}
-
-/* La grilla de productos de mantenimiento va en 3 columnas al lado de los consejos. */
-.care > div {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 /* Más en la categoría */
 .others {
   display: grid;
@@ -303,8 +264,7 @@
     padding-top: 96px;
   }
 
-  .hero,
-  .care {
+  .hero {
     grid-template-columns: 1fr;
   }
 
@@ -312,9 +272,5 @@
   .photoPackshot {
     grid-row: 1;
     aspect-ratio: 4 / 3;
-  }
-
-  .care > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

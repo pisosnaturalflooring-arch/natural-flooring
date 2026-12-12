@@ -1,0 +1,135 @@
+/* Para que dure: consejos en columnas + productos de mantenimiento en filas. */
+
+.section {
+  padding: 2.75rem 0;
+  border-top: 1px solid rgba(26, 28, 20, 0.16);
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--olive-dark);
+}
+
+.tips {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0 0 2rem;
+}
+
+.tip dt {
+  margin-bottom: 0.25rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--olive-dark);
+}
+
+.tip dd {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: manual;
+}
+
+.products {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 96px;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(26, 28, 20, 0.12);
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.image {
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  margin: 0 0 0.25rem;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--warm-black);
+  text-align: left;
+  hyphens: manual;
+}
+
+.detail {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: left;
+  hyphens: manual;
+}
+
+.action {
+  flex: none;
+}
+
+@media (max-width: 899px) {
+  .tips {
+    grid-auto-flow: row;
+    gap: 1.25rem;
+  }
+
+  .tip dd {
+    max-width: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .product {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .photo {
+    width: 76px;
+    height: 76px;
+  }
+
+  /* Con foto, el botón se alinea con el texto. */
+  .action {
+    flex-basis: 100%;
+  }
+
+  .photo ~ .action {
+    padding-left: calc(76px + 1rem);
+  }
+}

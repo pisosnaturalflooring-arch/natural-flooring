@@ -17,7 +17,7 @@ const speciesAbout = Object.fromEntries(species.map((item) => [item.name, item.d
 const about = (name) => speciesAbout[name] ?? speciesAbout[{ Urundel: "Urundel y curupay" }[name]];
 
 const woodFloors = [
-  { name: "Lapacho", detail: '3/4" y 1", de 3" a 6"', photo: "/images/maderas/lapacho-piso.jpg", facts: [["Espesor", '3/4" y 1"'], ["Ancho", '3", 4", 5" y 6"'], ["Largos", "Varios o fijos"], ["También", "Parquet y pre-finish habano"]] },
+  { name: "Lapacho", detail: '3/4" y 1", de 3" a 6"', photo: "/images/maderas/lapacho-piso-ventanal.jpg", facts: [["Espesor", '3/4" y 1"'], ["Ancho", '3", 4", 5" y 6"'], ["Largos", "Varios o fijos"], ["También", "Parquet y pre-finish habano"]] },
   { name: "Viraró", detail: '3/4" y 1", de 3" a 6"', photo: "/images/maderas/viraro-piso.jpg", facts: [["Espesor", '3/4" y 1"'], ["Ancho", '3", 4", 5" y 6"'], ["Largos", "Varios o fijos"], ["También", "Parquet 5 cm × 25/30 cm"]] },
   { name: "Guayubira", detail: '3/4"×3", 3/4"×4" y 1"×6"', photo: "/images/maderas/guayubira-piso-2.jpg", facts: [["Espesor", '3/4" y 1"'], ["Ancho", '3", 4" y 6"'], ["Largos", "Varios"]] },
   { name: "Incienso", detail: '3/4"×4" · solías a medida', photo: "/images/maderas/incienso-escalera-2.jpg", facts: [["Medida", '3/4" (15 mm) × 4" (9 cm)'], ["Largos", "Varios"], ["También", "Solías a medida"]] },
@@ -29,11 +29,12 @@ const woodFloors = [
   { name: "Paraíso", detail: "A medida", facts: [["Medida", "A medida, por m²"]] },
 ].map((entry) => ({ ...entry, about: about(entry.name) }));
 
-const spcColor = (name, code, thickness, box, extra = {}) => ({
+// Colores del catálogo "Pisos PVC" del cliente (dic. 2026): todos de 5 mm, con su muestra.
+const spcColor = (name, photo, facts = []) => ({
   name,
-  detail: [thickness, extra.note].filter(Boolean).join(" · "),
-  facts: [["Código", code], ["Espesor", thickness], ["Caja", box], ...(extra.facts ?? [])],
-  photo: extra.photo,
+  detail: "5 mm · 1,22 m × 18 cm",
+  facts: [["Espesor", "5 mm"], ["Largo", "1,22 m"], ["Ancho", "18 cm"], ["Capa de uso", "0,3 mm"], ["Peso", "15 a 20 kg por caja"], ...facts],
+  photo,
 });
 
 const mdfColor = (name, color, thickness, box, photo) => ({
@@ -62,46 +63,53 @@ const careProducts = {
   zeroDeck: { name: "Zero Deck", detail: "Impregnante para madera al exterior" },
 };
 
-/** Cómo cuidar cada tipo: consejos y los productos que corresponden. */
+/** Cómo cuidar cada tipo: consejos (título corto y qué hacer) y los productos que corresponden. */
 const care = {
   wood: {
     tips: [
-      "Barré o aspirá seguido: la arena es lo que más raya.",
-      "Trapeá con el trapo bien escurrido, nunca con agua de más.",
-      "Fieltro en las patas de sillas y muebles.",
-      "Cuando la terminación se gasta, se pule y se vuelve a hidrolaquear.",
+      ["Todos los días", "Barré o aspirá seguido: la arena es lo que más raya."],
+      ["Con agua", "Trapeá con el trapo bien escurrido, nunca con agua de más."],
+      ["Muebles", "Fieltro en las patas de sillas y muebles."],
+      ["Con los años", "Cuando la terminación se gasta, se pule y se vuelve a hidrolaquear."],
     ],
     products: ["neutro", "k412", "idronet", "hidrolaca", "varathane"],
   },
   prefinish: {
-    tips: ["Barré o aspirá seguido.", "Trapo apenas húmedo con detergente neutro.", "Fieltro en las patas de los muebles."],
+    tips: [
+      ["Todos los días", "Barré o aspirá seguido."],
+      ["Con agua", "Trapo apenas húmedo con detergente neutro."],
+      ["Muebles", "Fieltro en las patas de los muebles."],
+    ],
     products: ["neutro", "k412", "idronet"],
   },
   spc: {
     tips: [
-      "Barré o aspirá seguido y trapeá con poca agua y detergente neutro.",
-      "Nada de ceras, abrasivos ni solventes.",
-      "Fieltro en las patas de los muebles para que no se marque.",
+      ["Todos los días", "Barré o aspirá seguido y trapeá con poca agua y detergente neutro."],
+      ["Qué evitar", "Nada de ceras, abrasivos ni solventes."],
+      ["Muebles", "Fieltro en las patas de los muebles para que no se marque."],
     ],
     products: ["neutro"],
   },
   mdf: {
     tips: [
-      "Trapo bien escurrido: el agua estancada en las juntas lo hincha.",
-      "Limpieza con productos para pisos flotantes, sin ceras.",
-      "Fieltro en las patas de los muebles.",
+      ["Con agua", "Trapo bien escurrido: el agua estancada en las juntas lo hincha."],
+      ["Limpieza", "Con productos para pisos flotantes, sin ceras."],
+      ["Muebles", "Fieltro en las patas de los muebles."],
     ],
     products: ["k412", "neutro"],
   },
   deckWood: {
     tips: [
-      "Lavalo con agua y cepillo una o dos veces por año.",
-      "Renová el aceite o el impregnante cuando la madera se ve gris o seca, más seguido si le da mucho sol.",
+      ["Una o dos veces por año", "Lavalo con agua y cepillo."],
+      ["Cuando se ve gris o seca", "Renová el aceite o el impregnante, más seguido si le da mucho sol."],
     ],
-    products: ["deckOil", "zeroDeck", "wpcLife"],
+    products: ["wpcLife", "deckOil", "zeroDeck"],
   },
   wpc: {
-    tips: ["Lavalo con agua y cepillo de cerdas suaves.", "Para manchas o verdín, limpiador específico para WPC. No hace falta aceitarlo."],
+    tips: [
+      ["Limpieza", "Lavalo con agua y cepillo de cerdas suaves. No hace falta aceitarlo."],
+      ["Manchas o verdín", "Usá un limpiador específico para WPC."],
+    ],
     products: ["wpcCleaner", "wpcLife"],
   },
 };
@@ -152,32 +160,26 @@ export const productCategories = [
       },
       {
         id: "pisos-spc",
-        sharedSpecs: ["Tabla de 1,22 m × 18 cm", "Capa de uso de 0,3 mm", "100% resistente al agua", "Manta incluida"],
+        sharedSpecs: ["100% resistente al agua, apto zonas húmedas", "Manta incluida en la tabla", "Zócalos y terminaciones al tono"],
         care: care.spc,
         unit: "Piso SPC",
         navLabel: "SPC",
         title: "Pisos SPC",
         description:
           "Polvo de piedra caliza y PVC con la manta incluida. 100% resistente al agua: va en cocinas, baños y zonas húmedas sin deformarse con los cambios de temperatura.",
-        specs: ["De 3,5 a 8 mm según la línea (la mayoría, 5 mm)", "Tabla de 1,22 m × 18 cm", "Capa de uso de 0,3 mm", "Manta incluida en la tabla"],
-        photo: { src: "/images/productos/spc-gris-cemento.jpg", alt: "Habitación con piso SPC gris cemento" },
+        specs: ["Espesor de 5 mm", "Tabla de 1,22 m × 18 cm", "Capa de uso de 0,3 mm", "Manta incluida en la tabla"],
+        photo: { src: "/images/productos/spc-gris-cemento.jpg", alt: "Habitación con piso SPC" },
         lineLabel: "Los colores",
         line: [
-          spcColor("Honey oak", "SPC-JC-002", "5 mm", "2,26 m²", { photo: "/images/maderas/spc-honey-oak.jpg" }),
-          spcColor("Gris cemento", "062", "5 mm", "2,64 m²", { photo: "/images/productos/spc-gris-cemento-2.jpg" }),
-          spcColor("Grey", "702016", "5 mm", "1,94 m²"),
-          spcColor("Grimesse", "061", "5 mm", "2,20 m²"),
-          spcColor("Cedrus", "1106", "5 mm", "2,17 m²"),
-          spcColor("Roble natural", "1122", "5 mm", "2,20 m²", { facts: [["Manta", "Incluida"]] }),
-          spcColor("Guatambú", "SPC 101", "5 mm", "2,23 m²"),
-          spcColor("Nogal", "SPC 6092-15", "4 mm", "3,44 m²"),
-          spcColor("Ocre", "1027", "3,5 mm + manta", "1,95 m²", { facts: [["Uso", "Tránsito domiciliario"]] }),
-          spcColor("Roble europeo tabla ancha", "2396", "5 mm", "2,80 m²", { note: "por encargo", facts: [["Disponibilidad", "Por encargo"]] }),
-          spcColor("Europa", "Línea Euro Tec", "6 mm", "2,43 m²", { note: "super alto tránsito", facts: [["Uso", "Super alto tránsito"], ["Tabla", "Ancha, colores varios"]] }),
-          spcColor("Incienso", "767", "8 mm", "Consultar", { note: "super alto tránsito", facts: [["Uso", "Super alto tránsito"], ["Tabla", "Ancha"]] }),
-          spcColor("Con base de corcho", "SPC1901L", "4 + 1 mm", "2,59 m²", { note: "por encargo", facts: [["Tabla", "1520 × 213 mm"], ["Disponibilidad", "Por encargo"]] }),
+          spcColor("Grimesse", "/images/productos/spc-grimesse.jpg", [["Código", "061"], ["Caja", "2,20 m²"]]),
+          spcColor("Arce europeo", "/images/productos/spc-arce-europeo.jpg"),
+          spcColor("Ocre", "/images/productos/spc-ocre.jpg"),
+          spcColor("Roble claro", "/images/productos/spc-roble-claro.jpg"),
+          spcColor("Roble europeo", "/images/productos/spc-roble-europeo.jpg"),
+          spcColor("Rustik oak", "/images/productos/spc-rustik-oak.jpg"),
         ],
         extras: [
+          "¿Buscás otro color o medida? Consultanos: hay más opciones disponibles.",
           "También vinílico para pegar: dry back de 3 mm para alto tránsito y autoadhesivo de 2 mm.",
           "Zócalos, terminaciones de aluminio y nariz de escalón al tono.",
         ],
@@ -380,10 +382,10 @@ export const productCategories = [
           { name: "Kiri macizo", detail: '3/4" × 2", 3", 4" y 12 cm', ...packshot("/images/productos/ml/zocalo-kiri.jpg"), facts: [["Medidas", '3/4" × 2", 3", 4" y 12 cm'], ["Cantos", "Recto, redondo o moldura"], ["Ideal para", "Pintar: es liviano y estable"]] },
           { name: "MDF pre-pintado recto", detail: "7,5 y 9,5 cm", ...packshot("/images/productos/ml/zocalo-mdf-recto.jpg"), facts: [["Alto", "7,5 y 9,5 cm"], ["Largo", "2,75 m"], ["Color", "Blanco"]] },
           { name: "MDF pre-pintado con moldura", detail: "10,3 y 12,6 cm", ...packshot("/images/productos/ml/zocalo-mdf-moldura.jpg"), facts: [["Alto", "10,3 y 12,6 cm"], ["Largo", "2,75 m"], ["Color", "Blanco"]] },
-          { name: "PVC blanco", detail: "5, 7, 10 y 15 cm", ...packshot("/images/productos/ml/zocalo-pvc-blanco.jpg"), facts: [["Alto", "5, 7, 10 y 15 cm"], ["Largo", "2,20 y 2,40 m"], ["Ventaja", "No le afecta el agua"]] },
+          { name: "PVC blanco", detail: "5, 7, 10 y 15 cm", ...packshot("/images/productos/ml/zocalo-pvc-blanco.jpg"), facts: [["Alto", "5, 7, 10 y 15 cm"], ["Espesor", "10 mm (5 cm), 13 mm (7 cm) y 15 mm (10 y 15 cm)"], ["Largo", "2,20 m"], ["Canto", "Recto"], ["Ventaja", "No le afecta el agua"]] },
           { name: "PVC negro", detail: "10 cm", ...packshot("/images/productos/ml/zocalo-pvc-negro.jpg"), facts: [["Alto", "10 cm"], ["Largo", "2,20 m"]] },
           { name: "Foliado", detail: "6 cm, colores varios", ...packshot("/images/productos/ml/zocalo-foliado.jpg"), facts: [["Alto", "6 cm"], ["Largo", "2,65 m"], ["Colores", "Varios (saldos)"]] },
-          { name: "Cuarta caña", detail: "PVC o kiri", ...packshot("/images/productos/ml/cuarta-cana-pvc.jpg"), facts: [["PVC", "15 × 15 y 17 × 17 mm"], ["Kiri", "15 × 15 mm, largos varios"]] },
+          { name: "Cuarta caña", detail: "PVC o kiri", ...packshot("/images/productos/ml/cuarta-cana-pvc.jpg"), facts: [["PVC", "15 × 15 mm (2,20 m) y 17 × 17 mm"], ["Kiri", "15 × 15 mm, largos varios"]] },
           { name: "Contramarco de eucalipto", detail: '2", largos varios', facts: [["Medida", '2"'], ["Largos", "Varios"]] },
         ],
         consult: "zócalos",
@@ -397,8 +399,8 @@ export const productCategories = [
         specs: ["Colores: plata, oro, champagne y bronce"],
         lineLabel: "Los perfiles",
         line: [
-          { name: "Desnivel (curva)", detail: "0,95 y 2,70 m", ...packshot("/images/productos/ml/perfil-desnivel.jpg"), facts: [["Largos", "0,95 y 2,70 m"], ["Colores", "Plata, oro, champagne y bronce"], ["Uso", "Unir pisos de distinta altura"]] },
-          { name: "Plana", detail: "0,95 y 2,70 m", ...packshot("/images/productos/ml/perfil-plano.jpg"), facts: [["Largos", "0,95 y 2,70 m"], ["Colores", "Plata, oro, champagne y bronce"], ["Uso", "Unir pisos a la misma altura"]] },
+          { name: "Desnivel (curva)", detail: "0,95 y 2,75 m", ...packshot("/images/productos/ml/perfil-desnivel.jpg"), facts: [["Medida", "41 × 10,4 mm"], ["Largos", "0,95 y 2,75 m"], ["Colores", "Plata, oro, champagne y bronce"], ["Uso", "Unir pisos de distinta altura"]] },
+          { name: "Plana", detail: "0,95 y 2,75 m", ...packshot("/images/productos/ml/perfil-plano.jpg"), facts: [["Medida", "36,4 × 2,6 mm"], ["Largos", "0,95 y 2,75 m"], ["Colores", "Plata, oro, champagne y bronce"], ["Uso", "Unir pisos a la misma altura"]] },
           { name: "Ángulo en L", detail: "24 × 10 y 24 × 24 mm", ...packshot("/images/productos/ml/perfil-angulo.jpg"), facts: [["Medidas", "24 × 10 mm (2,50 m) y 24 × 24 mm (2 m)"], ["Colores", "Plata, oro, champagne y bronce"], ["Uso", "Bordes y escalones"]] },
         ],
         consult: "terminaciones de aluminio",
@@ -492,7 +494,7 @@ export function slugify(text) {
 /**
  * Tipos de una categoría (o de todas): lo que se filtra en /productos.
  * Cada tipo trae sus productos: cada especie o color es una ficha propia con
- * su página (/productos/pisos/spc/honey-oak); si el tipo no tiene línea, el
+ * su página (/productos/pisos/spc/ocre); si el tipo no tiene línea, el
  * tipo mismo es el producto.
  */
 export function productTypes(categoryId) {

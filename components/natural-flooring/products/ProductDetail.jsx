@@ -2,11 +2,11 @@ import Image from "next/image";
 import ConsultButton from "../sections/ConsultButton";
 import { findProduct } from "../productsCatalog";
 import { Facts, Swatches } from "./LineViewer";
-import { ProductGrid } from "./ProductCard";
+import CareSection from "./CareSection";
 import styles from "./ProductDetail.module.css";
 
 /**
- * Ficha de un color o especie (/productos/pisos/spc/honey-oak): foto, datos
+ * Ficha de un color o especie (/productos/pisos/spc/ocre): foto, datos
  * del color, lo que comparte con su tipo, el selector para pasar a los otros
  * colores y cómo cuidarlo.
  */
@@ -81,19 +81,7 @@ export default function ProductDetail({ categoryId, typeSlug, productSlug }) {
         </section>
       ) : null}
 
-      {type.care ? (
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Para que dure</h2>
-          <div className={styles.care}>
-            <ul className={styles.tips}>
-              {type.care.tips.map((tip) => (
-                <li key={tip}>{tip}</li>
-              ))}
-            </ul>
-            <ProductGrid products={type.care.products} linkToDetail={false} showUnit={false} />
-          </div>
-        </section>
-      ) : null}
+      {type.care ? <CareSection care={type.care} /> : null}
     </div>
   );
 }

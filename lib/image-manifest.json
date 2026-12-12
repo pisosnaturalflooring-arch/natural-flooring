@@ -363,6 +363,11 @@
     "width": 1046,
     "height": 1400
   },
+  "/images/maderas/lapacho-piso-ventanal.jpg": {
+    "id": "22bda0af44f7299f",
+    "width": 1200,
+    "height": 1600
+  },
   "/images/maderas/lapacho-piso.jpg": {
     "id": "7ae5479ed0beaed1",
     "width": 1050,
@@ -390,11 +395,6 @@
   },
   "/images/maderas/rostrata-piso.jpg": {
     "id": "65d9762de46e48f0",
-    "width": 1050,
-    "height": 1400
-  },
-  "/images/maderas/spc-honey-oak.jpg": {
-    "id": "9fdea9a70c18c521",
     "width": 1050,
     "height": 1400
   },
@@ -668,15 +668,40 @@
     "width": 1198,
     "height": 528
   },
-  "/images/productos/spc-gris-cemento-2.jpg": {
-    "id": "c6f1b96f42d75056",
-    "width": 1050,
-    "height": 1400
+  "/images/productos/spc-arce-europeo.jpg": {
+    "id": "dfa6d0d3b8600443",
+    "width": 397,
+    "height": 397
+  },
+  "/images/productos/spc-grimesse.jpg": {
+    "id": "4f3053120f6b6c3f",
+    "width": 397,
+    "height": 397
   },
   "/images/productos/spc-gris-cemento.jpg": {
     "id": "9e26b3431392ea41",
     "width": 1050,
     "height": 1400
+  },
+  "/images/productos/spc-ocre.jpg": {
+    "id": "85a0c65cca7a024b",
+    "width": 397,
+    "height": 397
+  },
+  "/images/productos/spc-roble-claro.jpg": {
+    "id": "c0c9b9e1e64d0855",
+    "width": 397,
+    "height": 397
+  },
+  "/images/productos/spc-roble-europeo.jpg": {
+    "id": "118bfce2d0698b43",
+    "width": 397,
+    "height": 397
+  },
+  "/images/productos/spc-rustik-oak.jpg": {
+    "id": "9445675d3628b269",
+    "width": 397,
+    "height": 397
   },
   "/images/products/kekol-k1004.jpg": {
     "id": "5f8707485edc8644",

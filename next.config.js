@@ -5,6 +5,13 @@
 // el próximo mes como mucho; para cambios urgentes conviene cambiarle el nombre).
 const STATIC_ASSET_CACHE = "public, max-age=2592000, stale-while-revalidate=86400";
 
+// Colores de SPC que salieron del catálogo (dic. 2026): sus fichas estaban
+// publicadas y en el sitemap, así que llevan a la página de SPC.
+const REMOVED_SPC_COLORS = [
+  "honey-oak", "gris-cemento", "grey", "cedrus", "roble-natural", "guatambu", "nogal",
+  "roble-europeo-tabla-ancha", "europa", "incienso", "con-base-de-corcho",
+];
+
 const nextConfig = {
   allowedDevOrigins: ["192.168.1.11", "192.168.0.*", "192.168.1.*", "10.0.0.*"],
   experimental: {
@@ -20,6 +27,13 @@ const nextConfig = {
     imageSizes: [48, 96, 192, 320],
     // El hero usa 85 para conservar la textura de la madera; el resto mantiene 75.
     qualities: [60, 75, 85],
+  },
+  async redirects() {
+    return REMOVED_SPC_COLORS.map((color) => ({
+      source: `/productos/pisos/spc/${color}`,
+      destination: "/productos/pisos/spc",
+      permanent: true,
+    }));
   },
   async headers() {
     return [

@@ -2,7 +2,7 @@ import Image from "next/image";
 import ConsultButton from "../sections/ConsultButton";
 import { whatsappAbout } from "../catalog";
 import { productTypes } from "../productsCatalog";
-import { ProductGrid } from "./ProductCard";
+import CareSection from "./CareSection";
 import LineViewer from "./LineViewer";
 import styles from "./ProductTypeDetail.module.css";
 
@@ -78,19 +78,7 @@ export default function ProductTypeDetail({ categoryId, typeSlug }) {
         </section>
       ) : null}
 
-      {type.care ? (
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Para que dure</h2>
-          <div className={styles.care}>
-            <ul className={styles.tips}>
-              {type.care.tips.map((tip) => (
-                <li key={tip}>{tip}</li>
-              ))}
-            </ul>
-            <ProductGrid products={type.care.products} linkToDetail={false} showUnit={false} />
-          </div>
-        </section>
-      ) : null}
+      {type.care ? <CareSection care={type.care} /> : null}
 
       {others.length ? (
         <section className={styles.section}>

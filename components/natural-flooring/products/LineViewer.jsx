@@ -1,67 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import ConsultButton from "../sections/ConsultButton";
 import styles from "./LineViewer.module.css";
 
-/** Miniatura de un color/especie. Sin foto: un cuadrito con un ícono de tabla, para que igual se pueda elegir. */
-function SwatchFace({ product }) {
-  return product.photo ? (
-    <span className={product.photo.fit === "contain" ? styles.swatchPhotoPackshot : styles.swatchPhoto}>
-      <Image
-        src={product.photo.src}
-        alt=""
-        fill
-        sizes="88px"
-        className={product.photo.fit === "contain" ? styles.imageContain : styles.image}
-      />
-    </span>
-  ) : (
-    // Sin foto: un ícono de tabla (el nombre ya va abajo de la miniatura).
-    <span className={styles.swatchText} aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-        <rect x="3" y="4" width="18" height="16" rx="1.5" />
-        <path d="M3 9.5h18M3 14.5h18M10 4v5.5M15 9.5v5M8 14.5V20" />
-      </svg>
+/** Miniatura de un color/especie con foto. */
+function SwatchFace({ photo }) {
+  const contain = photo.fit === "contain";
+  return (
+    <span className={contain ? styles.swatchPhotoPackshot : styles.swatchPhoto}>
+      <Image src={photo.src} alt="" fill sizes="88px" className={contain ? styles.imageContain : styles.image} />
     </span>
   );
 }
 
+const lowerFirst = (text) => text.charAt(0).toLowerCase() + text.slice(1);
+
 /**
- * Tira de miniaturas. Con `onSelect` cambia el panel sin salir de la página
- * (detalle del tipo); sin `onSelect` cada miniatura es un link a la ficha del
- * producto (página de cada color).
+ * Selector de la línea: miniaturas para los que tienen foto y, abajo, una línea
+ * de texto con los que no ("También hay Paraíso, a medida"), nunca un recuadro
+ * vacío en lugar de la foto. Con `onSelect` cambia el panel sin salir de la
+ * página (detalle del tipo); sin `onSelect` cada opción es un link a su ficha.
  */
 export function Swatches({ products, activeSlug, onSelect, label }) {
+  const renderOption = (product, className, activeClassName, content) => {
+    const active = product.slug === activeSlug;
+    const currentClass = active ? activeClassName : className;
+    return onSelect ? (
+      <button
+        key={product.id}
+        type="button"
+        aria-pressed={active}
+        className={currentClass}
+        onClick={() => onSelect(product.slug)}
+      >
+        {content}
+      </button>
+    ) : (
+      <a key={product.id} href={product.detailHref} className={currentClass} aria-current={active ? "page" : undefined}>
+        {content}
+      </a>
+    );
+  };
+
+  const withPhoto = products.filter((product) => product.photo);
+  const withoutPhoto = products.filter((product) => !product.photo);
+  const separator = (index) => {
+    if (index === 0) return "";
+    return index === withoutPhoto.length - 1 ? " y " : ", ";
+  };
+
   return (
-    <div className={styles.swatches} role={onSelect ? "listbox" : undefined} aria-label={label}>
-      {products.map((product) => {
-        const active = product.slug === activeSlug;
-        const className = active ? styles.swatchActive : styles.swatch;
-        const content = (
-          <>
-            <SwatchFace product={product} />
-            <span className={styles.swatchName}>{product.name}</span>
-          </>
-        );
-        return onSelect ? (
-          <button
-            key={product.id}
-            type="button"
-            role="option"
-            aria-selected={active}
-            className={className}
-            onClick={() => onSelect(product.slug)}
-          >
-            {content}
-          </button>
-        ) : (
-          <a key={product.id} href={product.detailHref} className={className} aria-current={active ? "page" : undefined}>
-            {content}
-          </a>
-        );
-      })}
+    <div className={styles.selector} role="group" aria-label={label}>
+      {withPhoto.length ? (
+        <div className={styles.swatches}>
+          {withPhoto.map((product) =>
+            renderOption(
+              product,
+              styles.swatch,
+              styles.swatchActive,
+              <>
+                <SwatchFace photo={product.photo} />
+                <span className={styles.swatchName}>{product.name}</span>
+              </>
+            )
+          )}
+        </div>
+      ) : null}
+      {withoutPhoto.length ? (
+        <p className={withPhoto.length ? styles.names : styles.namesMain}>
+          {withPhoto.length ? "También hay " : null}
+          {withoutPhoto.map((product, index) => (
+            <Fragment key={product.id}>
+              {separator(index)}
+              {renderOption(product, styles.name, styles.nameActive, product.name)}
+            </Fragment>
+          ))}
+          {withPhoto.length && withoutPhoto.length === 1 && withoutPhoto[0].detail
+            ? `, ${lowerFirst(withoutPhoto[0].detail)}`
+            : null}
+        </p>
+      ) : null}
     </div>
   );
 }
