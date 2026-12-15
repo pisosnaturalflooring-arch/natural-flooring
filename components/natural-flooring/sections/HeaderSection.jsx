@@ -2,22 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "../SiteChrome.module.css";
+import { MonoEstrella } from "../lotes/Piezas";
+import { esNavidad } from "../navidad/navidad.mjs";
 import { links } from "../links";
 import { NaturalFlooringMark } from "./BrandLogo";
 import { ExternalLink, cx } from "./shared";
 
-/** `navLinks` llega del servidor: así el catálogo que arma el menú no viaja en el JS del header. */
-/** La promo va como etiqueta; en pantallas medianas, con su nombre corto. */
-function Etiqueta({ link }) {
+/** La promo va como etiqueta; en pantallas medianas, con su nombre corto. Hasta Navidad lleva un moño en la punta. */
+function Etiqueta({ link, navidad, prefijo }) {
   if (!link.promo) return link.label;
   return (
-    <span className={styles.promoTag}>
+    <span className={cx(styles.promoTag, navidad && styles.promoTagNavidad)}>
+      {navidad && <MonoEstrella className={styles.promoMono} prefijo={prefijo} />}
       <span className={styles.promoLargo}>{link.label}</span>
       {link.short && <span className={styles.promoCorto} aria-hidden="true">{link.short}</span>}
     </span>
   );
 }
 
+/** `navLinks` llega del servidor: así el catálogo que arma el menú no viaja en el JS del header. */
 export default function HeaderSection({ navLinks }) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -28,6 +31,9 @@ export default function HeaderSection({ navLinks }) {
   // El botón de contacto aparece recién cuando los del hero dejan de verse.
   // En páginas sin hero (por ejemplo /productos) se muestra siempre.
   const [showCta, setShowCta] = useState(false);
+  // La fecha se mira en el navegador: las páginas son estáticas y el moño se tiene que ir solo el 26/12.
+  const [navidad, setNavidad] = useState(false);
+  useEffect(() => setNavidad(esNavidad()), []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -196,7 +202,7 @@ export default function HeaderSection({ navLinks }) {
               href={link.href}
               className={cx(styles.navLink, link.promo && styles.navLinkPromo, activeSection === link.href && styles.navLinkActive)}
             >
-              <Etiqueta link={link} />
+              <Etiqueta link={link} navidad={navidad} prefijo="mono-menu" />
             </a>
           )
         )}
@@ -226,7 +232,7 @@ export default function HeaderSection({ navLinks }) {
             aria-current={activeSection === link.href ? (link.href.includes("#") ? "location" : "page") : undefined}
             onClick={() => setMenuOpen(false)}
           >
-            <Etiqueta link={link} />
+            <Etiqueta link={link} navidad={navidad} prefijo="mono-menu-celular" />
           </a>
         ))}
         <a href={links.whatsappGeneral} target="_blank" rel="noreferrer" className={styles.mobileNavCta} onClick={() => setMenuOpen(false)}>Consultanos por WhatsApp</a>

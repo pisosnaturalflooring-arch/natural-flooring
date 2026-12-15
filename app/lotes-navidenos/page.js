@@ -4,6 +4,7 @@ import LotesNavidenos from "../../components/natural-flooring/lotes/LotesNaviden
 import { lotes } from "../../components/natural-flooring/lotes/lotes.mjs";
 import FooterSection from "../../components/natural-flooring/sections/FooterSection";
 import HeaderSection from "../../components/natural-flooring/sections/HeaderSection";
+import { GuirnaldaPagina } from "../../components/natural-flooring/navidad/NavidadHero";
 
 export const metadata = {
   title: "Lotes navideños — Natural Flooring",
@@ -23,6 +24,7 @@ export default async function LotesNavidenosRoute({ searchParams }) {
   return (
     <main className={chrome.page}>
       <HeaderSection navLinks={navLinks} />
+      <GuirnaldaPagina />
       <LotesNavidenos lotes={prueba?.lotes ?? lotes} />
       {prueba?.selector}
       <FooterSection footer={footer} footerLinks={footerLinks} showrooms={showrooms} instagramHref={links.instagram} whatsappHref={links.whatsappGeneral} />

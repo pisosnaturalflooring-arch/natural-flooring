@@ -31,7 +31,8 @@ export default function Guirnalda({ lotes, barra }) {
   const todosVendidos = lotes.length > 0 && lotes.every((l) => l.vendido);
   const visibles = lotes
     .filter((l) => material === "Todos" || l.material === material)
-    .sort((a, b) => Boolean(a.vendido) - Boolean(b.vendido) || ORDENES[orden][1](a, b));
+    // Primero los que están a la venta con foto, después los que esperan foto y al final los vendidos.
+    .sort((a, b) => Boolean(a.vendido) - Boolean(b.vendido) || !a.foto - !b.foto || ORDENES[orden][1](a, b));
   if (lotes.length === 0) return <Agotado className={barra} />;
   return (
     <>
@@ -52,7 +53,7 @@ export default function Guirnalda({ lotes, barra }) {
           {visibles.map((l, i) => (
             <li key={l.id} className={cx(l.vendido && s.agotado)}>
               <div className={s.colgante} style={{ "--i": i }}>
-                <Hilo className={s.hilo} />
+                <Hilo className={s.hilo} id={`hilo-${l.id}`} />
                 <div className={s.papel}>
                   <Foto lote={l} sizes="(max-width: 560px) 200px, 440px" className={s.foto} />
                   <h2>{l.nombre}</h2>

@@ -398,11 +398,6 @@
     "width": 1050,
     "height": 1400
   },
-  "/images/maderas/spc-honey-oak.jpg": {
-    "id": "9fdea9a70c18c521",
-    "width": 1050,
-    "height": 1400
-  },
   "/images/maderas/tabla-blanco.jpg": {
     "id": "8e6651444a829ee4",
     "width": 160,
@@ -498,40 +493,40 @@
     "width": 700,
     "height": 926
   },
-  "/images/productos/lotes/ilustrativa-cedrus.jpg": {
-    "id": "971bce3cf784d94e",
-    "width": 1200,
-    "height": 800
+  "/images/productos/lotes/catalogo-mdf-falcon.jpg": {
+    "id": "49af20b8dc147033",
+    "width": 601,
+    "height": 595
   },
-  "/images/productos/lotes/ilustrativa-mdf-crema.jpg": {
-    "id": "b3afd3d4f92908c3",
-    "width": 1200,
-    "height": 884
+  "/images/productos/lotes/catalogo-mdf-okume.jpg": {
+    "id": "1d12071794a96391",
+    "width": 600,
+    "height": 595
   },
-  "/images/productos/lotes/ilustrativa-mdf-parquet.jpg": {
-    "id": "e844421104749f95",
-    "width": 1200,
-    "height": 800
+  "/images/productos/lotes/catalogo-mdf-parquet.jpg": {
+    "id": "20362abdbec2cafa",
+    "width": 601,
+    "height": 595
   },
-  "/images/productos/lotes/ilustrativa-mdf-roble-veteado.jpg": {
-    "id": "4427f2caa2460af4",
-    "width": 1200,
-    "height": 800
+  "/images/productos/lotes/catalogo-mdf-roble-veteado.jpg": {
+    "id": "c912f463167d03ef",
+    "width": 601,
+    "height": 595
   },
-  "/images/productos/lotes/ilustrativa-mdf-roble.jpg": {
-    "id": "168f8d4750f2b56a",
-    "width": 1200,
-    "height": 1200
+  "/images/productos/lotes/catalogo-spc-cedrus.jpg": {
+    "id": "1d424b1e1025a4a6",
+    "width": 386,
+    "height": 381
   },
-  "/images/productos/lotes/ilustrativa-spc-guatambu.jpg": {
-    "id": "8faefd03ae67e622",
-    "width": 1200,
-    "height": 1200
+  "/images/productos/lotes/catalogo-spc-gris-cemento.jpg": {
+    "id": "8847812f60ad09fc",
+    "width": 700,
+    "height": 688
   },
-  "/images/productos/lotes/ilustrativa-spc-nogal.jpg": {
-    "id": "456073759b6b7ad0",
-    "width": 1200,
-    "height": 748
+  "/images/productos/lotes/catalogo-spc-honey-oak.jpg": {
+    "id": "04380eb174a01de9",
+    "width": 620,
+    "height": 592
   },
   "/images/productos/ml/brea.jpg": {
     "id": "878b79b091619061",

@@ -3,24 +3,24 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { lotes, m2, plata, porMetro, whatsapp } from "../lotes/lotes.mjs";
+import { lotes, m2, plata, porMetro, whatsapp, whatsappFotos } from "../lotes/lotes.mjs";
 
 const publico = fileURLToPath(new URL("../../../public", import.meta.url));
 
 describe("lotes navideños", () => {
-  it("son los 15 lotes del docx del local, con 309 m² y $ 5.775.900 en total", () => {
-    assert.equal(lotes.length, 15);
-    assert.equal(lotes.reduce((suma, l) => suma + l.metros, 0), 309);
-    assert.equal(lotes.reduce((suma, l) => suma + l.precio, 0), 5775900);
+  it("son los 14 lotes del docx del local (sin el Gris cemento de 8 m²), con 301 m² y $ 5.626.900 en total", () => {
+    assert.equal(lotes.length, 14);
+    assert.equal(lotes.reduce((suma, l) => suma + l.metros, 0), 301);
+    assert.equal(lotes.reduce((suma, l) => suma + l.precio, 0), 5626900);
   });
 
-  it("cada lote tiene un id único y una foto que existe", () => {
+  it("cada lote tiene un id único, y si tiene foto, el archivo existe", () => {
     assert.equal(new Set(lotes.map((l) => l.id)).size, lotes.length);
-    for (const l of lotes) assert.ok(l.foto && existsSync(publico + l.foto), `${l.material} ${l.nombre}: falta ${l.foto}`);
+    for (const l of lotes.filter((l) => l.foto)) assert.ok(existsSync(publico + l.foto), `${l.material} ${l.nombre}: falta ${l.foto}`);
   });
 
-  it("solo las fotos que no son del lote real se marcan ilustrativas", () => {
-    for (const l of lotes) assert.equal(Boolean(l.ilustrativa), l.foto.includes("/lotes/ilustrativa-"), `${l.material} ${l.nombre}`);
+  it("no quedan fotos de banco de imágenes: solo catálogo del local o fotos de obra", () => {
+    for (const l of lotes.filter((l) => l.foto)) assert.ok(!l.foto.includes("ilustrativa"), `${l.material} ${l.nombre}`);
   });
 
   it("formatea precios y metros como en Argentina", () => {
@@ -34,5 +34,9 @@ describe("lotes navideños", () => {
     const url = new URL(whatsapp({ material: "SPC", nombre: "Honey Oak", metros: 4.5, precio: 112500 }));
     assert.equal(url.searchParams.get("phone"), "5491157377469");
     assert.match(url.searchParams.get("text"), /lote navideño de SPC Honey Oak, 4,5 m² a \$\s112\.500/);
+  });
+  it("el pedido de fotos nombra el lote puntual", () => {
+    const texto = decodeURIComponent(whatsappFotos(lotes.find((l) => l.nombre === "Nogal")).split("text=")[1]);
+    assert.equal(texto, "Hola! ¿Me pueden mandar fotos del lote navideño de SPC Nogal, 17 m²?");
   });
 });

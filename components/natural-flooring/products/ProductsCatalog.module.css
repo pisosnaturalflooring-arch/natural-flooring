@@ -37,6 +37,15 @@
   font-family: var(--body);
   font-size: 1.125rem;
   line-height: 1.6;
+  /* Bajada corta: a la izquierda y sin cortar palabras con guion. */
+  text-align: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+@media (min-width: 900px) {
+  .pageIntro:has(.introLinea) { max-width: none; }
+  .introLinea { display: block; }
 }
 
 .count {

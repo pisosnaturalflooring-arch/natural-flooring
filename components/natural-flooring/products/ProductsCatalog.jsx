@@ -113,7 +113,13 @@ export default function ProductsCatalog({ categories, categoryId }) {
         <p className={styles.pageIntro}>
           {category
             ? category.intro
-            : "Todo lo que vendemos y colocamos, con las maderas, los colores y las medidas que tenemos. Si no sabés qué te conviene, escribinos y te asesoramos sin cargo."}
+            : (
+              // Una oración por línea en pantallas anchas: el corte cae en el punto y no en el medio de una frase.
+              <>
+                <span className={styles.introLinea}>Todo lo que vendemos y colocamos, con las maderas, los colores y las medidas que tenemos.</span>{" "}
+                <span className={styles.introLinea}>Si no sabés qué te conviene, escribinos y te asesoramos sin cargo.</span>
+              </>
+            )}
         </p>
       </header>
 

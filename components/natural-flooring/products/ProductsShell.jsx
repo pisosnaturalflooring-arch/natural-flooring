@@ -3,6 +3,7 @@ import { footer, footerLinks, links, navLinks, showrooms } from "../data";
 import { productCategories } from "../productsCatalog";
 import FooterSection from "../sections/FooterSection";
 import HeaderSection from "../sections/HeaderSection";
+import { GuirnaldaPagina } from "../navidad/NavidadHero";
 import ProductsCatalog from "./ProductsCatalog";
 import ProductDetail from "./ProductDetail";
 import ProductTypeDetail from "./ProductTypeDetail";
@@ -12,6 +13,7 @@ export default function ProductsShell({ categoryId, typeSlug, productSlug }) {
   return (
     <main className={styles.page}>
       <HeaderSection navLinks={navLinks} />
+      <GuirnaldaPagina />
       {productSlug ? (
         <ProductDetail categoryId={categoryId} typeSlug={typeSlug} productSlug={productSlug} />
       ) : typeSlug ? (

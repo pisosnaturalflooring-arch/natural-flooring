@@ -1,0 +1,300 @@
+/* Navidad en la portada: ver NavidadHero.jsx. Todo depende de data-navidad en la sección. */
+.seccion { --prender: 900ms; }
+
+/* Texto, botones y decoración: lo navideño solo con data-navidad; lo de siempre, solo sin él. */
+.seccion:not([data-navidad]) .con, .seccion[data-navidad] .sin { display: none !important; }
+.capa { display: none; }
+.seccion[data-navidad] .capa { display: contents; }
+
+/* ---------- Entrada: el paquete ---------- */
+.seccion {
+  --cinta: 72px;
+  --papel: #24311c;
+  --espiga: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='40' viewBox='0 0 224 40'%3E%3Cg fill='none' stroke='%23e2c27e' stroke-opacity='.32' stroke-width='1.2'%3E%3Cpath d='M0 -8L112 -120L224 -8M0 32L112 -80L224 32M0 72L112 -40L224 72M0 112L112 0L224 112'/%3E%3Cpath d='M.5 0V40M112.5 0V40'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- El paquete (reemplaza la pantalla de carga) ---------- */
+.paquete { display: none; }
+.seccion[data-navidad] .paquete { display: contents; }
+/* El paquete reemplaza la capa verde de la pantalla de carga: sin su fondo ni su cortina. */
+.seccion[data-navidad] .carga { background: none; clip-path: none; }
+.seccion.seccion[data-navidad][data-lift] .carga { clip-path: none; transition: none; }
+.seccion[data-navidad] .carga > :not(.paquete) { display: none; }
+
+.mitad {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background-color: var(--papel);
+  /* El estampado sigue de una mitad a la otra: la derecha corre el dibujo medio ancho de pantalla. */
+  background-image: radial-gradient(ellipse 100vw 100vh at var(--centro) 50%, transparent 40%, rgba(8, 12, 5, 0.55) 100%), var(--espiga);
+  background-size: auto, 224px 40px;
+}
+.izq { left: 0; --centro: 100%; background-position: 0 0, 0 50vh; }
+.der { right: 0; --centro: 0%; background-position: 0 0, -50vw 50vh; }
+
+/* Cinta satinada: oscura en los bordes y con brillo hacia el centro. Cada mitad lleva su mitad de la cinta. */
+.cintaV, .cintaH { position: absolute; box-shadow: 0 0 14px rgba(0, 0, 0, 0.4); }
+.cintaV { top: 0; bottom: 0; width: calc(var(--cinta) / 2); z-index: 1; }
+.izq .cintaV { right: 0; background: linear-gradient(90deg, #6e0907, #b3150f 35%, #e3281c 75%, #ff7a66); }
+.der .cintaV { left: 0; background: linear-gradient(270deg, #6e0907, #b3150f 35%, #e3281c 75%, #ff7a66); }
+.cintaH {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--cinta);
+  margin-top: calc(var(--cinta) / -2);
+  background: linear-gradient(180deg, #6e0907, #b3150f 22%, #e8402e 48%, #ff8a78 52%, #c41d12 70%, #6e0907);
+}
+
+.monoCaja {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  animation: aparecer 500ms var(--hero-ease-out) backwards;
+}
+@keyframes aparecer { from { opacity: 0; transform: scale(0.92); } }
+.mono { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+
+/* Tarjeta colgada del moño, como la de un regalo. */
+.tarjeta {
+  position: absolute;
+  left: 62%;
+  top: 74%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 12px 14px;
+  width: max-content;
+  background: linear-gradient(172deg, #f6eed9, #e8d9b8);
+  color: #33240f;
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-align: left;
+  transform: rotate(7deg);
+  transform-origin: 0 0;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+}
+.tarjeta svg { flex-shrink: 0; }
+
+/* Se abre: el moño se suelta (crece un poco y se va) y las dos mitades del papel salen hacia los costados. */
+.seccion[data-lift] .monoCaja {
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 280ms var(--hero-ease-out), transform 320ms var(--hero-ease-out);
+}
+.seccion[data-lift] .izq { transform: translateX(-101%); }
+.seccion[data-lift] .der { transform: translateX(101%); }
+.seccion[data-lift] .mitad { transition: transform 820ms var(--hero-ease-in-out) 180ms; }
+
+
+/* ---------- Escena: guirnalda, luz y nieve ---------- */
+
+
+/* ---------- Guirnalda ---------- */
+.guirnalda {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--hero-header-height) - 6px);
+  left: 0;
+  right: 0;
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fila { position: absolute; top: 0; display: flex; transform: scale(var(--escala)); transform-origin: 0 0; }
+.fila:first-of-type { opacity: 0.85; top: 4px; }
+.fila svg { flex: none; overflow: visible; }
+
+.titila .halo { animation: titilar 3.2s ease-in-out calc(var(--i) * -0.53s) infinite alternate; }
+@keyframes titilar { to { opacity: 0.5; } }
+.apagado { opacity: 0; }
+
+/* Apagadas mientras carga; se prenden en cadena de izquierda a derecha cuando entra el texto.
+   La cadena acelera (cada paso un poco más corto), como una guirnalda que se enchufa. */
+.halo, .apagado { --paso: calc(min(var(--i), 30) * 30ms - min(var(--i), 30) * min(var(--i), 30) * 0.3ms); }
+.seccion[data-entrance] .halo { opacity: 0; }
+.seccion[data-entrance] .titila .halo { animation: none; }
+.seccion[data-entrance] .apagado { opacity: 0.6; }
+.seccion[data-text-in] .halo { opacity: 1; transition: opacity 260ms var(--hero-ease-out) calc(var(--prender) + var(--paso)); }
+.seccion[data-text-in] .apagado { opacity: 0; transition: opacity 200ms var(--hero-ease-out) calc(var(--prender) + var(--paso)); }
+.seccion[data-text-in] .titila .halo { animation: titilar 3.2s ease-in-out calc(var(--prender) + 1.6s + var(--i) * 0.53s) infinite alternate; }
+
+/* Fuera de pantalla no se anima nada (el script marca data-fuera). */
+.seccion[data-fuera] .halo, .seccion[data-fuera] .copo, .seccion[data-fuera] .copo::after { animation-play-state: paused; }
+
+/* La luz de la guirnalda baña la parte de arriba de la foto. */
+.luz {
+  position: absolute;
+  z-index: 0;
+  inset: var(--hero-header-height) 0 auto;
+  height: 55%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 100% at 50% 0, rgba(255, 176, 90, 0.26), rgba(255, 140, 60, 0.08) 55%, transparent 80%);
+  mix-blend-mode: screen;
+}
+.seccion[data-entrance] .luz { opacity: 0; }
+.seccion[data-text-in] .luz { opacity: 1; transition: opacity 1200ms var(--hero-ease-out) calc(var(--prender) + 300ms); }
+
+/* ---------- Nieve ---------- */
+.nieve { position: absolute; inset: var(--hero-header-height) 0 0; overflow: hidden; pointer-events: none; }
+.lejos, .medio { z-index: 0; }
+.cerca { z-index: 4; }
+.copo {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  animation: caer var(--d) linear var(--delay) infinite;
+}
+.copo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 35%, rgba(255, 255, 255, 0) 72%);
+  opacity: var(--o);
+  filter: blur(var(--b));
+  animation: mecer var(--m) ease-in-out infinite alternate;
+}
+.lejos .copo::after { filter: none; }
+@keyframes caer { to { transform: translate3d(var(--deriva), 1080px, 0); } }
+@keyframes mecer { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+.seccion[data-entrance]:not([data-photo-in]) .nieve { opacity: 0; }
+.seccion[data-photo-in] .nieve { transition: opacity 1400ms ease; }
+
+/* ---------- Etiqueta a los lotes, colgada de la guirnalda ---------- */
+/* Cuelga de un gancho de la guirnalda de adelante: los ganchos (donde se unen dos tramos) están cada 300 px,
+   empezando en -40 px. Se elige el último que deja la etiqueta entera en pantalla y se centra ahí. */
+.etiqueta {
+  --ancho: 236px;
+  --gancho: calc(round(down, 100vw - var(--ancho) / 2 - 24px + 40px, 300px) - 40px);
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--hero-header-height) - 2px);
+  left: calc(var(--gancho) - var(--ancho) / 2);
+  width: var(--ancho);
+  color: #33240f;
+  text-decoration: none;
+  transform-origin: 50% 0;
+  transform: rotate(-2deg);
+}
+.etiqueta * { text-shadow: none; }
+.hilo { position: relative; display: block; width: 2px; height: 104px; margin: 0 auto -14px; background: linear-gradient(#8c140d, #6e0907); }
+/* El nudo sobre el cable. */
+.nudo { position: absolute; top: -3px; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d23a2c, #6e0907); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.papel {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 38px 22px 20px;
+  --ojal: 50% 20px;
+  background:
+    radial-gradient(circle at var(--ojal), #a88a5c 5px, #c4a877 6.5px, #d8c39a 8.5px, transparent 9px),
+    linear-gradient(172deg, #f7efda, #eadcbc 55%, #e2d1ad);
+  -webkit-mask: radial-gradient(circle at var(--ojal), transparent 4.5px, #000 5px);
+  mask: radial-gradient(circle at var(--ojal), transparent 4.5px, #000 5px);
+  clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%, 0 26px);
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.42));
+  text-align: left;
+  hyphens: manual;
+}
+.titulo { font-family: var(--display); font-size: 1.5rem; font-weight: 600; line-height: 1.05; color: #33240f; }
+.bajada { padding-right: 28px; font-size: 0.9375rem; line-height: 1.4; color: #5a4729; }
+.ver {
+  justify-self: start;
+  margin-top: 4px;
+  font-weight: 700;
+  color: #a5130d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.monoEtiqueta { position: absolute; right: -8px; bottom: -10px; width: 70px; height: 70px; }
+.etiqueta:focus-visible { outline: none; }
+.etiqueta:focus-visible .papel { outline: 2px solid #8fd24f; outline-offset: 4px; }
+
+/* Baja colgando desde atrás del menú: arranca subida su propia altura (tapada por el header) y cae hasta el
+   gancho frenando, sin pasarse de largo; al llegar se mece una vez. Arranca cuando
+   la capa de carga ya se fue (1100 ms), así no se ve por encima del header. La entrada va en la etiqueta y el
+   balanceo del hover en el papel, con su propia transición: al sacar el mouse vuelve enseguida. */
+/* Mientras se abre el paquete la portada está por encima del header: esperando arriba, la etiqueta se veía sobre
+   el menú. Queda invisible y se muestra de golpe justo cuando empieza a caer, ya detrás del header. */
+.seccion[data-entrance] .etiqueta { opacity: 0; transform: translateY(-100%); }
+.seccion[data-text-in] .etiqueta {
+  opacity: 1;
+  transform: rotate(-2deg);
+  transition: opacity 0s linear calc(var(--prender) + 350ms), transform 700ms var(--hero-ease-out) calc(var(--prender) + 350ms);
+  /* Al frenar, un vaivén corto desde el gancho. Va en `rotate`, aparte de `transform`, así no pisa la caída. */
+  animation: asentarse 700ms var(--hero-ease-out) calc(var(--prender) + 700ms) backwards;
+}
+@keyframes asentarse {
+  0% { rotate: 3deg; }
+  45% { rotate: -1.5deg; }
+  100% { rotate: 0deg; }
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Gira desde el ojal, que es de donde cuelga del hilo. */
+  .papel { transform-origin: var(--ojal); transition: transform 200ms var(--hero-ease-out); }
+  .etiqueta:hover .papel { transform: rotate(3.5deg); }
+}
+
+/* Celular: más chica, arriba a la derecha, en la parte de la foto que queda libre sobre el título. */
+@media (max-width: 768px) {
+  /* La guirnalda se achica al 70 %: el segundo gancho queda en (300 - 40) × 0,7 = 182 px. */
+  .etiqueta { --ancho: 164px; --gancho: 182px; }
+  .hilo { height: 64px; margin-bottom: -12px; }
+  .papel { gap: 2px; padding: 30px 14px 14px; --ojal: 50% 16px; clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px); }
+  .titulo { font-size: 1.125rem; }
+  .bajada { display: none; }
+  .ver { font-size: 0.875rem; }
+  .monoEtiqueta { width: 50px; height: 50px; right: -8px; bottom: -10px; }
+}
+@media (max-width: 768px) and (max-height: 700px) {
+  .etiqueta { display: none; }
+}
+
+/* ---------- Guirnalda en las otras páginas ---------- */
+.pagina { display: none; }
+/* Corre el contenido solo lo justo para que las lamparitas no toquen el título. */
+.pagina[data-navidad] { display: block; position: relative; z-index: 150; height: 48px; pointer-events: none; }
+.pagina .guirnalda { top: 70px; }
+/* En productos y lotes la gente lee: las luces quedan prendidas, sin titilar. */
+.pagina .titila .halo { animation: none; }
+@media (max-width: 768px) {
+  .pagina[data-navidad] { height: 32px; }
+  .pagina .guirnalda { top: 58px; }
+}
+
+/* Sin el rebote del scroll al tirar de más hacia arriba: la página bajaba y la guirnalda se despegaba del header. */
+:global(html:has([data-navidad])) { overscroll-behavior-y: none; }
+
+@media (max-width: 768px) {
+  .seccion { --cinta: 48px; }
+  .monoCaja { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
+  .tarjeta { left: 40%; top: 86%; font-size: 0.8125rem; }
+  .guirnalda { transform: scale(0.7); transform-origin: 0 0; width: 143%; }
+  .cerca .copo:nth-child(n + 5) { display: none; }
+  .seccion[data-navidad] figcaption { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monoCaja { animation: none; }
+  .seccion[data-lift] .monoCaja { transform: none; }
+  .seccion[data-lift] .izq, .seccion[data-lift] .der { transform: none; opacity: 0; }
+  .seccion[data-lift] .mitad { transition: opacity 400ms ease 150ms; }
+  .nieve { display: none; }
+  .titila .halo, .seccion[data-text-in] .titila .halo { animation: none; }
+  .seccion[data-entrance] .etiqueta { opacity: 0; transform: rotate(-2deg); }
+  .seccion[data-text-in] .etiqueta { opacity: 1; transition: opacity 400ms ease 600ms; animation: none; }
+  .papel { transition: none; }
+}
