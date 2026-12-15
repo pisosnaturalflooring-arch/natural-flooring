@@ -22,6 +22,8 @@ export const navLinks = [
     })),
     extra: { label: "Ver todos los productos", href: "/productos" },
   },
+  // Promo de fin de año: se saca de acá cuando termine la liquidación.
+  { label: "Lotes navideños", short: "Lotes", href: "/lotes-navidenos", promo: true },
   { label: "Asesor", href: "/#herramientas" },
   { label: "Proyectos", href: "/#proyectos" },
   { label: "Contacto", href: "/#contacto" },

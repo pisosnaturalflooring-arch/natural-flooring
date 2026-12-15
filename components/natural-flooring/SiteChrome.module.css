@@ -198,6 +198,51 @@
 .navLinkActive::after {
   transform: scaleX(1);
 }
+/* La promo del momento: una etiqueta de papel como las de /lotes-navidenos, con ojal y esquinas cortadas.
+   Se distingue de los otros links sin gritar y anticipa la página a la que lleva. */
+.navLinkPromo { white-space: nowrap; }
+.navLinkPromo::after { display: none; }
+.promoTag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px 0 24px;
+  background: linear-gradient(172deg, #f5ecd6, #e9dbbd 55%, #e2d2b0);
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  color: #33240f;
+  font-family: var(--display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color 160ms ease-out, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* El ojal: un aro dorado con el agujero del color del header. */
+.promoTag::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #2b351c;
+  box-shadow: 0 0 0 1.5px #c4a877;
+}
+.navLinkPromo:active .promoTag { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .navLinkPromo:hover .promoTag { background: #fbf4e2; } }
+.mobileNavLink .promoTag { height: 32px; font-size: 1rem; } /* a la par de los otros renglones del menú */
+.navLinkActive .promoTag { box-shadow: inset 0 -2px 0 #bd2116; }
+.promoLargo { display: inline; }
+.promoCorto { display: none; }
+/* En pantallas medianas se ve "Lotes", pero el lector de pantalla sigue leyendo el nombre completo. */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .promoLargo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .promoCorto { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .promoTag { transition: none; } }
 /* Solapa de Productos: se abre con hover o con foco de teclado. */
 .navItem {
   position: relative;

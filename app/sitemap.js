@@ -2,7 +2,7 @@ import { productCategories, productTypes } from "../components/natural-flooring/
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://naturalflooring.com.ar";
 
-// La home y el catálogo de productos. Las secciones son anclas dentro de cada
+// La home, los lotes navideños y el catálogo de productos. Las secciones son anclas dentro de cada
 // página, y los anclas no van en el sitemap.
 export default function sitemap() {
   return [
@@ -11,6 +11,12 @@ export default function sitemap() {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${siteUrl}/lotes-navidenos`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${siteUrl}/productos`,

@@ -398,6 +398,11 @@
     "width": 1050,
     "height": 1400
   },
+  "/images/maderas/spc-honey-oak.jpg": {
+    "id": "9fdea9a70c18c521",
+    "width": 1050,
+    "height": 1400
+  },
   "/images/maderas/tabla-blanco.jpg": {
     "id": "8e6651444a829ee4",
     "width": 160,
@@ -492,6 +497,41 @@
     "id": "b271a9e6392eefc2",
     "width": 700,
     "height": 926
+  },
+  "/images/productos/lotes/ilustrativa-cedrus.jpg": {
+    "id": "971bce3cf784d94e",
+    "width": 1200,
+    "height": 800
+  },
+  "/images/productos/lotes/ilustrativa-mdf-crema.jpg": {
+    "id": "b3afd3d4f92908c3",
+    "width": 1200,
+    "height": 884
+  },
+  "/images/productos/lotes/ilustrativa-mdf-parquet.jpg": {
+    "id": "e844421104749f95",
+    "width": 1200,
+    "height": 800
+  },
+  "/images/productos/lotes/ilustrativa-mdf-roble-veteado.jpg": {
+    "id": "4427f2caa2460af4",
+    "width": 1200,
+    "height": 800
+  },
+  "/images/productos/lotes/ilustrativa-mdf-roble.jpg": {
+    "id": "168f8d4750f2b56a",
+    "width": 1200,
+    "height": 1200
+  },
+  "/images/productos/lotes/ilustrativa-spc-guatambu.jpg": {
+    "id": "8faefd03ae67e622",
+    "width": 1200,
+    "height": 1200
+  },
+  "/images/productos/lotes/ilustrativa-spc-nogal.jpg": {
+    "id": "456073759b6b7ad0",
+    "width": 1200,
+    "height": 748
   },
   "/images/productos/ml/brea.jpg": {
     "id": "878b79b091619061",
@@ -677,6 +717,11 @@
     "id": "4f3053120f6b6c3f",
     "width": 397,
     "height": 397
+  },
+  "/images/productos/spc-gris-cemento-2.jpg": {
+    "id": "c6f1b96f42d75056",
+    "width": 1050,
+    "height": 1400
   },
   "/images/productos/spc-gris-cemento.jpg": {
     "id": "9e26b3431392ea41",

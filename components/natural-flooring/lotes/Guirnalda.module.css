@@ -1,0 +1,57 @@
+.controles { font-family: var(--display); display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; color: var(--cream); font-size: 0.9375rem; }
+/* Filtro y orden comparten superficie, alto y borde: se leen como un solo control. */
+.material, .orden select { height: 44px; border: 1px solid rgba(244, 241, 232, 0.22); border-radius: 6px; background: rgba(20, 15, 8, 0.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.material { display: inline-flex; gap: 2px; padding: 3px; }
+.material button { min-width: 64px; padding: 0 16px; border: 0; border-radius: 4px; background: transparent; color: rgba(244, 241, 232, 0.78); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 160ms ease-out, color 160ms ease-out; }
+.material button[aria-pressed="true"] { background: var(--cream); color: var(--warm-black); }
+@media (hover: hover) and (pointer: fine) { .material button[aria-pressed="false"]:hover { color: #fff; background: rgba(244, 241, 232, 0.1); } }
+.material button:focus-visible, .orden select:focus-visible { outline: 2px solid #8fd24f; outline-offset: 2px; }
+.orden { display: inline-flex; align-items: center; gap: 12px; color: rgba(244, 241, 232, 0.78); }
+.orden select { appearance: none; padding: 0 40px 0 16px; color: var(--cream); font: inherit; font-weight: 600; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23f4f1e8' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.orden option { color: #222; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .material button { transition: none; } }
+.agotadoAviso { font-family: var(--display); font-size: 1.125rem; color: var(--cream); text-align: left; hyphens: manual; }
+.agotadoAviso a { color: var(--cream); font-weight: 600; text-underline-offset: 4px; }
+.agotadoAviso a:focus-visible { outline: 2px solid #8fd24f; outline-offset: 2px; }
+.tendal { position: relative; width: min(1440px, 100%); margin: 0 auto; padding: 0 28px; }
+/* Moño centrado en el cruce de cintas (y = 8px): chico para no tapar etiquetas. */
+.mono { --ancho: 120px; position: absolute; z-index: 3; top: calc(14px - var(--ancho) / 2); right: calc(var(--eje) - max(0px, (100vw - 1440px) / 2) - var(--ancho) / 2); width: var(--ancho); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); }
+.tendal > ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 56px 0; margin: 0; padding: 0; list-style: none; }
+.tendal li { position: relative; padding: 0 12px; text-align: left; }
+/* La cinta: cada celda dibuja su tramo, mucho más ancho que la celda, así cruza toda la pantalla con cualquier cantidad de columnas. */
+/* La cinta va por encima de los hilos: así todos salen de abajo de la cinta, también el de la última columna. */
+.tendal li::before { content: ""; position: absolute; z-index: 2; top: 0; left: -100vw; right: -100vw; height: 28px; background: linear-gradient(180deg, #8c140d 0%, #bd2116 30%, #e24838 48%, #bd2116 66%, #8c140d 100%); }
+.colgante { position: relative; display: flex; flex-direction: column; height: 100%; padding-top: 52px; transform: rotate(0.7deg); transform-origin: 50% 14px; filter: drop-shadow(0 1px 0.5px rgba(70, 45, 15, 0.45)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22)); }
+.tendal li:nth-child(even) .colgante { transform: rotate(-0.6deg); }
+/* Solo al entrar: al filtrar u ordenar, las etiquetas cambian sin animarse. */
+.entrada .colgante { animation: colgar 280ms cubic-bezier(0.23, 1, 0.32, 1) calc(min(var(--i), 9) * 30ms) both; }
+@keyframes colgar { from { opacity: 0; transform: rotate(-6deg); } }
+/* El hilo baja de la cinta y entra por el ojal: termina en el centro del agujero (52px de colgante + 20px de papel). */
+.hilo { position: absolute; z-index: 1; top: 14px; left: 50%; width: 44px; height: 58px; margin-left: -22px; overflow: visible; }
+.papel { display: flex; flex: 1; flex-direction: column; padding: 40px 16px 16px; --ojal: 50% 20px; background: radial-gradient(circle at var(--ojal), #a88a5c 5.5px, #c4a877 7px, #d8c39a 9px, transparent 9.5px), linear-gradient(172deg, #f5ecd6, #e9dbbd 55%, #e2d2b0); -webkit-mask: radial-gradient(circle at var(--ojal), transparent 5px, #000 5.5px); mask: radial-gradient(circle at var(--ojal), transparent 5px, #000 5.5px); clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%, 0 28px); color: #33240f; font-variant-numeric: tabular-nums; }
+.foto { aspect-ratio: 4 / 3; margin-bottom: 16px; border-radius: 2px; }
+.papel h2 { margin: 0 0 4px; font-family: var(--display); font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
+.papel p { margin: 0; font-size: 0.9375rem; line-height: 1.4; text-align: left; hyphens: manual; }
+.papel .precio { margin: auto 0 2px; padding-top: 16px; font-family: var(--display); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.papel .accion { margin-top: 16px; padding: 0 8px; gap: 8px; font-size: 0.875rem; }
+.agotado h2, .agotado p { color: #74664d; }
+@media (max-width: 1240px) { .tendal > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .tendal > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .tendal { padding: 0 16px; }
+  .tendal > ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tendal li { padding: 0; }
+  .mono { display: none; }
+  /* Etiqueta acostada: sin cinta ni hilo, el ojal pasa al costado izquierdo y las esquinas cortadas también. */
+  .tendal li::before, .hilo { display: none; }
+  .colgante, .tendal li:nth-child(even) .colgante { padding-top: 0; transform: none; transform-origin: 0 50%; }
+  @keyframes colgar { from { opacity: 0; transform: translateY(8px); } }
+  .papel { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-content: start; column-gap: 16px; padding: 16px 16px 16px 44px; --ojal: 22px 50%;
+    clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); }
+  .papel .foto { grid-row: 1 / span 4; aspect-ratio: 1; align-self: start; margin: 0; }
+  .papel h2 { font-size: 1.125rem; }
+  .papel .precio { margin: 0; padding-top: 8px; font-size: 1.375rem; }
+  .papel .porMetro { font-size: 0.8125rem; color: #6b5a3e; }
+  .papel .accion { grid-column: 1 / -1; min-height: 44px; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .entrada .colgante { animation: none; } }

@@ -7,6 +7,17 @@ import { NaturalFlooringMark } from "./BrandLogo";
 import { ExternalLink, cx } from "./shared";
 
 /** `navLinks` llega del servidor: así el catálogo que arma el menú no viaja en el JS del header. */
+/** La promo va como etiqueta; en pantallas medianas, con su nombre corto. */
+function Etiqueta({ link }) {
+  if (!link.promo) return link.label;
+  return (
+    <span className={styles.promoTag}>
+      <span className={styles.promoLargo}>{link.label}</span>
+      {link.short && <span className={styles.promoCorto} aria-hidden="true">{link.short}</span>}
+    </span>
+  );
+}
+
 export default function HeaderSection({ navLinks }) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -66,6 +77,10 @@ export default function HeaderSection({ navLinks }) {
   useEffect(() => {
     if (window.location.pathname.startsWith("/productos")) {
       setActiveSection("/productos");
+      return undefined;
+    }
+    if (window.location.pathname.startsWith("/lotes-navidenos")) {
+      setActiveSection("/lotes-navidenos");
       return undefined;
     }
 
@@ -179,9 +194,9 @@ export default function HeaderSection({ navLinks }) {
             <a
               key={link.href}
               href={link.href}
-              className={cx(styles.navLink, activeSection === link.href && styles.navLinkActive)}
+              className={cx(styles.navLink, link.promo && styles.navLinkPromo, activeSection === link.href && styles.navLinkActive)}
             >
-              {link.label}
+              <Etiqueta link={link} />
             </a>
           )
         )}
@@ -207,11 +222,11 @@ export default function HeaderSection({ navLinks }) {
           <a
             key={link.href}
             href={link.href}
-            className={cx(styles.mobileNavLink, activeSection === link.href && styles.mobileNavLinkActive)}
+            className={cx(styles.mobileNavLink, link.promo && styles.navLinkPromo, activeSection === link.href && styles.mobileNavLinkActive)}
             aria-current={activeSection === link.href ? (link.href.includes("#") ? "location" : "page") : undefined}
             onClick={() => setMenuOpen(false)}
           >
-            {link.label}
+            <Etiqueta link={link} />
           </a>
         ))}
         <a href={links.whatsappGeneral} target="_blank" rel="noreferrer" className={styles.mobileNavCta} onClick={() => setMenuOpen(false)}>Consultanos por WhatsApp</a>
