@@ -2,8 +2,9 @@ import { getImageProps } from "next/image";
 import imageManifest from "../../../lib/image-manifest.json";
 import { heroImageSrcSet, preparedImageUrl } from "../../../lib/image-presets.mjs";
 import { HERO_FADE_SCRIPT, HERO_INTRO_SCRIPT } from "../../../lib/heroFade.mjs";
-import { lotes } from "../lotes/lotes.mjs";
-import { Alterna, NavidadDelante, NavidadDetras, NavidadScript, Paquete, cargaNavidad, seccion } from "../navidad/NavidadHero";
+import { Alterna, Guirnalda, Saludo, seccion } from "../anio-nuevo/AnioNuevo";
+import AnioNuevoScript from "../anio-nuevo/AnioNuevoScript";
+import Fuegos from "../anio-nuevo/Fuegos";
 import { NaturalFlooringMark } from "./BrandLogo";
 import styles from "./HeroSection.module.css";
 import { ExternalLink, MapPinIcon, WhatsAppIcon, cx } from "./shared";
@@ -34,12 +35,11 @@ export default function HeroSection({ hero, imageIndex = 0 }) {
       aria-labelledby="hero-title"
       style={{ "--hero-position-desktop": image.desktopPosition ?? "50% 50%", "--hero-position-mobile": image.mobilePosition ?? "50% 50%", "--hero-scale-mobile": image.mobileScale ?? 1 }}
     >
+      {/* Hasta el 31/1 (components/natural-flooring/anio-nuevo): marca la sección antes de pintar. */}
+      <AnioNuevoScript />
       {/* Pantalla de carga: tapa toda la página hasta que la foto está lista (lib/heroFade.mjs).
           Sin JS no se muestra. Los scripts agregan atributos antes de que hidrate React. */}
-      {/* Hasta el 25/12 (components/natural-flooring/navidad): prende data-navidad antes de pintar. */}
-      <NavidadScript />
-      <div className={cx(styles.loader, cargaNavidad)} aria-hidden="true">
-        <Paquete />
+      <div className={styles.loader} aria-hidden="true">
         <div className={styles.loaderBrand}>
           <NaturalFlooringMark size={76} title="" />
           <span className={styles.loaderName}>Natural Flooring</span>
@@ -47,18 +47,13 @@ export default function HeroSection({ hero, imageIndex = 0 }) {
         </div>
       </div>
       <script dangerouslySetInnerHTML={{ __html: HERO_INTRO_SCRIPT }} />
-      <NavidadDetras />
       <div className={styles.content}>
+        <Saludo />
         <h1 className={styles.title} id="hero-title">
-          <span><Alterna siempre="Tu espacio," navidad="Esta Navidad," /></span>
-          <span className={styles.titleAccent}><Alterna siempre="al natural." navidad="estrená piso." /></span>
+          <span><Alterna siempre="Tu espacio," anioNuevo="Año nuevo," /></span>
+          <span className={styles.titleAccent}><Alterna siempre="al natural." anioNuevo="piso nuevo." /></span>
         </h1>
-        <p className={styles.description}>
-          <Alterna
-            siempre="Pisos, escaleras y decks de madera, instalados por nuestro equipo."
-            navidad={`Remodelamos el local y liquidamos ${lotes.filter((l) => !l.vendido).length} lotes de pisos MDF y SPC. Cada lote se vende completo, hasta agotar stock.`}
-          />
-        </p>
+        <p className={styles.description}>Pisos, escaleras y decks de madera, instalados por nuestro equipo.</p>
         <p className={styles.showrooms}><MapPinIcon />{hero.eyebrow}</p>
         <div id="hero-cta" className={styles.actions}>
           <ExternalLink href={hero.ctaHref} className={styles.primaryButton}>
@@ -67,7 +62,6 @@ export default function HeroSection({ hero, imageIndex = 0 }) {
           <a href="/productos" className={styles.secondaryButton}>Ver productos</a>
         </div>
       </div>
-      <NavidadDelante lotes={lotes.filter((l) => !l.vendido).length} />
       <figure suppressHydrationWarning className={styles.photograph}>
         <picture>
           <source media="(min-width: 769px)" type="image/avif" srcSet={heroImageSrcSet(desktopAsset)} sizes={desktopSizes} />
@@ -78,6 +72,8 @@ export default function HeroSection({ hero, imageIndex = 0 }) {
         <script dangerouslySetInnerHTML={{ __html: HERO_FADE_SCRIPT }} />
         <figcaption className={styles.caption}>{image.caption ?? image.alt}</figcaption>
       </figure>
+      <Fuegos />
+      <Guirnalda />
     </section>
   );
 }

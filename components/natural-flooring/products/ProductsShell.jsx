@@ -3,7 +3,7 @@ import { footer, footerLinks, links, navLinks, showrooms } from "../data";
 import { productCategories } from "../productsCatalog";
 import FooterSection from "../sections/FooterSection";
 import HeaderSection from "../sections/HeaderSection";
-import { GuirnaldaPagina } from "../navidad/NavidadHero";
+import { GuirnaldaPagina } from "../anio-nuevo/AnioNuevo";
 import ProductsCatalog from "./ProductsCatalog";
 import ProductDetail from "./ProductDetail";
 import ProductTypeDetail from "./ProductTypeDetail";

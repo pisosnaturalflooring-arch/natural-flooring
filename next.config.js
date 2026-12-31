@@ -29,11 +29,16 @@ const nextConfig = {
     qualities: [60, 75, 85],
   },
   async redirects() {
-    return REMOVED_SPC_COLORS.map((color) => ({
-      source: `/productos/pisos/spc/${color}`,
-      destination: "/productos/pisos/spc",
-      permanent: true,
-    }));
+    return [
+      ...REMOVED_SPC_COLORS.map((color) => ({
+        source: `/productos/pisos/spc/${color}`,
+        destination: "/productos/pisos/spc",
+        permanent: true,
+      })),
+      // La liquidación de dic. 2026 terminó, pero el link se compartió y estaba en el
+      // sitemap. Temporal, por si la dirección se vuelve a usar.
+      { source: "/lotes-navidenos", destination: "/productos", permanent: false },
+    ];
   },
   async headers() {
     return [

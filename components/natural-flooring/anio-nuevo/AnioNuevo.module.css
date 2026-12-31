@@ -1,0 +1,45 @@
+/* Año Nuevo: ver AnioNuevo.jsx. Todo depende de data-anio-nuevo en el contenedor. */
+.seccion:not([data-anio-nuevo]) .festivo,
+.seccion[data-anio-nuevo] .siempre { display: none; }
+
+.fuegos, .guirnalda, .saludo { display: none; }
+/* Al mismo nivel que la foto (-1) y después en el HTML: queda entre la foto y el texto. */
+.seccion[data-anio-nuevo] .fuegos { position: absolute; z-index: -1; top: var(--hero-header-height); left: 0; display: block; width: 100%; height: calc(100% - var(--hero-header-height)); pointer-events: none; }
+
+/* ---------- Guirnalda ---------- */
+[data-anio-nuevo] > .guirnalda { position: absolute; top: var(--alto-menu, var(--hero-header-height)); left: 0; right: 0; display: block; height: 116px; overflow: hidden; pointer-events: none; }
+.guirnalda svg { display: block; filter: drop-shadow(0 2px 2px rgba(40, 24, 4, 0.28)); }
+/* En la portada baja desde atrás del menú cuando entra el texto. */
+.seccion[data-entrance] .guirnalda svg { transform: translateY(-101%); }
+.seccion[data-text-in] .guirnalda svg { transform: none; transition: transform 900ms var(--hero-ease-out) 500ms; }
+
+/* ---------- Saludo ---------- */
+/* El margen negativo compensa su alto: el título queda en el mismo lugar con o sin saludo. */
+.seccion[data-anio-nuevo] .saludo { display: flex; align-items: center; gap: 0.45em; margin: calc(-1em - 0.7rem) 0 0.7rem; color: #f3d083; font: 600 clamp(1.375rem, 2.1vw, 2rem)/1 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+.saludo svg { width: 1.15em; height: 1.15em; margin-block: -0.15em -0.05em; }
+/* Entra junto con la primera línea del título. */
+.seccion[data-entrance] .saludo { opacity: 0; transform: translateY(16px); }
+.seccion[data-text-in] .saludo { opacity: 1; transform: none; transition: opacity 600ms var(--hero-ease-out) 450ms, transform 600ms var(--hero-ease-out) 450ms; }
+
+/* Ventanas bajas: guirnalda más corta, para no tocar el título. */
+@media (min-width: 769px) and (max-height: 680px) {
+  .seccion .guirnalda svg { width: 182%; transform-origin: 0 0; scale: 0.55; }
+}
+
+.pagina { display: none; }
+.pagina[data-anio-nuevo] { --alto-menu: 76px; position: relative; z-index: 150; display: block; height: 78px; pointer-events: none; }
+/* Sin el rebote del scroll al tirar de más hacia arriba: la guirnalda se despegaba del menú. */
+:global(html:has([data-anio-nuevo])) { overscroll-behavior-y: none; }
+
+@media (max-width: 768px) {
+  .guirnalda svg { width: 182%; transform-origin: 0 0; scale: 0.55; }
+  .pagina[data-anio-nuevo] { --alto-menu: 64px; height: 42px; }
+  /* El texto baja un poco para que el saludo quepa entre la guirnalda y el título. */
+  .seccion[data-anio-nuevo] > div:has(> h1) { position: relative; top: 26px; }
+  /* La guirnalda ocupa ese lugar. */
+  .seccion[data-anio-nuevo] figcaption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seccion[data-entrance] .saludo { transform: none; }
+  .seccion[data-entrance] .guirnalda svg { transform: none; transition: none; }
+}
